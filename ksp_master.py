@@ -1,4 +1,4 @@
-"""Master und Spaltenerzeugung: der Partitionierungs-Master (jeder Kunde genau einmal) und die Schleife aus Master und Pricing; dazu die ganzzahlige Partitionierung für obere Schranken.
+"""Master und Spaltengenerierung: der Partitionierungs-Master (jeder Kunde genau einmal) und die Schleife aus Master und Pricing; dazu die ganzzahlige Partitionierung für obere Schranken.
 
 Eine Spalte ist eine Route (Besuchsfolge); sie kostet ihre Weglänge. Zwei Master-Löser mit derselben Aufgabe:
 
@@ -106,7 +106,7 @@ def master_exakt(n: int, kosten: list, spalten: list):
 
 
 def spaltenerzeugung(inst, k: int, max_neu: int = MAX_NEUE_SPALTEN, max_runden: int = MAX_RUNDEN, max_labels=None) -> dict:
-    """Spaltenerzeugung mit Partitionierungs-Master (HiGHS) und ng-Pricing (Gedächtnis k): Start mit den Einzelfahrten Depot-i-Depot, je Runde Master und Pricing.
+    """Spaltengenerierung mit Partitionierungs-Master (HiGHS) und ng-Pricing (Gedächtnis k): Start mit den Einzelfahrten Depot-i-Depot, je Runde Master und Pricing.
 
     Je Runde kommen bis zu `max_neu` neue Routen (die besten nach reduzierten Kosten unter NEG_RC, noch nicht im Master) als Spalten dazu. `max_labels`: Obergrenze der erzeugten Labels
     in ALLEN Pricing-Aufrufen zusammen (None = unbegrenzt); bei Erreichen bricht die Rechnung ab.

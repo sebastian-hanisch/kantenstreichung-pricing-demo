@@ -2,8 +2,8 @@
 
 **[→ Demo live ausprobieren](https://sebastianhanisch-kantenstreichung-pricing-demo.streamlit.app/)**
 
-Interaktive **Konzepte-Demo** der Reihe „Ressourcenwege und Spaltenerzeugung“ im Portfolio von [Sebastian Hanisch](https://sebastianhanisch.net) (Operations Research und Machine Learning).
-Die **Spaltenerzeugung** (zum Beispiel bei der Tourenplanung) endet mit einer **unteren Schranke LB** (dem Wert des Masters) und **Dualpreisen**, je einem Preis pro Kunde; die **reduzierten Kosten** einer Route sind ihre Länge minus die Preise ihrer Kunden.
+Interaktive **Konzepte-Demo** der Reihe „Ressourcenwege und Spaltengenerierung“ im Portfolio von [Sebastian Hanisch](https://sebastianhanisch.net) (Operations Research und Machine Learning).
+Die **Spaltengenerierung** (zum Beispiel bei der Tourenplanung) endet mit einer **unteren Schranke LB** (dem Wert des Masters) und **Dualpreisen**, je einem Preis pro Kunde; die **reduzierten Kosten** einer Route sind ihre Länge minus die Preise ihrer Kunden.
 Kennt man dazu irgendeine **obere Schranke UB** (den Wert einer gefundenen ganzzahligen Lösung), lässt sich für jede **Kante** des Netzes sagen, ob sie in einer besseren Lösung noch vorkommen kann: Ist die beste Route durch die Kante (ihre **Pfad-reduzierten Kosten**) schlechter als die **Lücke** UB − LB,
 kann man die Kante streichen, ohne das ganzzahlige Optimum zu verlieren. Diese Demo zeigt, **wie viele Kanten dabei wegfallen, wie viel weniger Labels das Pricing danach erzeugt und was bei einer zu kleinen Schwelle geschieht**.
 
@@ -18,16 +18,16 @@ Als Anwendung dient [crew-pairing-demo](https://github.com/sebastian-hanisch/cre
 
 ## Kernfrage
 
-**Wenn die Spaltenerzeugung eine untere Schranke und Dualpreise geliefert hat und man irgendwie eine obere Schranke kennt: Welche Kanten des Netzes können dann in keiner besseren ganzzahligen Lösung vorkommen, und wie viel weniger Labels erzeugt das Pricing ohne sie?**
+**Wenn die Spaltengenerierung eine untere Schranke und Dualpreise geliefert hat und man irgendwie eine obere Schranke kennt: Welche Kanten des Netzes können dann in keiner besseren ganzzahligen Lösung vorkommen, und wie viel weniger Labels erzeugt das Pricing ohne sie?**
 Gemessen werden **gestrichene Kanten** (in % der Kanten mit mindestens einer zulässigen Route) und **erzeugte Vorwärtslabels** im gestrichenen gegen den vollen Graphen bei denselben Dualpreisen; Sekunden zeigt die App nicht.
-Alle Messungen: eigene Solomon-artige Instanzen (nicht die Originalinstanzen), Partitionierungs-Master, metrische Kosten, Python. **Alle Aussagen über die Wirkung gelten nur bei den Dualpreisen der Konvergenz der Spaltenerzeugung; der Nutzen in späteren Pricing-Aufrufen (nach Verzweigen oder Schnitten) ist nicht gemessen.**
+Alle Messungen: eigene Solomon-artige Instanzen (nicht die Originalinstanzen), Partitionierungs-Master, metrische Kosten, Python. **Alle Aussagen über die Wirkung gelten nur bei den Dualpreisen der Konvergenz der Spaltengenerierung; der Nutzen in späteren Pricing-Aufrufen (nach Verzweigen oder Schnitten) ist nicht gemessen.**
 
 ## Befunde und Korrekturen gegenüber dem Plan
 
 - **Alle Messreihen sind mit dem Kern dieser Demo neu gerechnet** (nicht aus der Messung vor dem Bau übernommen) und danach mit deren Rohdateien verglichen: 1 386 Werte, 9 Abweichungen (Tabellenzeile M). Die 9 Abweichungen stehen in drei Instanzen der Reihe mit n = 50 (je ein Seed zufällig, zwei gruppiert), in denen das Optimum nicht bewiesen ist (Zeitgrenze der Partitionierung von 60 Sekunden oder abgebrochene Aufzählung;
   die Ursache ist nicht eigens geprüft): dort ist die obere Schranke 3 hier ein besserer gültiger Wert als in der Messung vor dem Bau. Diese Instanzen zählen bei der „exakten Lücke“ nicht mit. Alle 48 Instanzen mit n = 30 stimmen in jedem verglichenen Wert überein (1 008 Werte).
 - **Die Reihe n = 50 ist klein und beim gruppierten Typ schwach:** Das exakte Optimum ist dort nur in 3 von 8 Instanzen bewiesen (zufällig 9 von 10), weil die Aufzählung bei 3 von 8 Instanzen an ihre Obergrenze von 300 000 Routen stößt und bei 2 weiteren die Partitionierung nicht bewiesen wird (Tabellenzeile L). Die Mittel der exakten Lücke stehen deshalb dort mit der Zahl der Instanzen daneben.
-- **Rückkehr zum Depot mit Toleranz:** Die Spaltenerzeugung der Messung vor dem Bau prüfte die Rückkehr ohne Toleranz, das Labeling mit Toleranz von 1e-9. Hier gilt überall dieselbe Regel (mit Toleranz); in den 1 386 verglichenen Werten ergibt sich daraus kein Unterschied. Ebenso gilt eine obere Schranke 3, die der Schranke 2 nur in der letzten Stelle überlegen ist, nicht als Zeitgrenzen-Artefakt (Toleranz 1e-6, relativ).
+- **Rückkehr zum Depot mit Toleranz:** Die Spaltengenerierung der Messung vor dem Bau prüfte die Rückkehr ohne Toleranz, das Labeling mit Toleranz von 1e-9. Hier gilt überall dieselbe Regel (mit Toleranz); in den 1 386 verglichenen Werten ergibt sich daraus kein Unterschied. Ebenso gilt eine obere Schranke 3, die der Schranke 2 nur in der letzten Stelle überlegen ist, nicht als Zeitgrenzen-Artefakt (Toleranz 1e-6, relativ).
 - **Die ganzzahlige Partitionierung läuft bis 14 Kunden durch Aufzählung über Kundenmengen** (exakt, ohne Löser; die Live-Rechnung und die Zählung der Gegenprobe), darüber mit HiGHS (die Reihen n = 30 und n = 50), weil HiGHS bei 12 Kunden mit wenigen tausend Spalten Sekunden brauchte (einmalige Messung dieser README, nicht im Test), die Aufzählung Hundertstelsekunden. Beide Wege sind gegeneinander getestet.
 - **Die Live-Rechnung ist auf 12 Kunden und Fensterbreiten bis 100 begrenzt** (der Plan nannte n bis 12; die Breite 200 entfällt, weil dort bis zu rund 60 000 zulässige Routen aufzuzählen sind und die Rechnung mehrere Sekunden dauert). Größere Fälle stehen als feste Messreihen da.
 - **Instanzen mit dem Zufallsgenerator von Python (`random.Random`) statt SplitMix64:** Die festen Messreihen stammen aus Instanzen, die `random.Random` erzeugt; damit sie nachrechenbar bleiben, benutzt die Demo denselben Generator in derselben Reihenfolge der Ziehungen.
@@ -37,11 +37,11 @@ Alle Messungen: eigene Solomon-artige Instanzen (nicht die Originalinstanzen), P
 
 - **Instanz:** eigene, Solomon-artige Instanzen, nicht die Originalinstanzen: Quadrat 100 × 100, Depot in der Mitte, Zeit = Entfernung = Kosten (euklidisch, also metrisch), Bedienzeit 10, Horizont 300, Kapazität 70, Nachfrage 5 bis 25, Zeitfenster der Breite 20 bis 100, zufällig verteilt oder in fünf Gruppen. Dazu das **Handbeispiel**:
   Depot (5, 5) und sechs Kunden auf einem Gitter, Manhattan-Abstand, Bedienzeit 2, Kapazität 8, Horizont 40, ganze Zahlen; sein Master ist über alle 45 zulässigen Routen exakt mit Brüchen gelöst.
-- **Master und Pricing:** Partitionierungs-Master (jeder Kunde genau einmal), Start mit den Einzelfahrten, je Runde bis zu 15 neue Spalten; Pricing als Vorwärts-Labeling mit ng-Gedächtnis (Voreinstellung k = 8; ab k = n elementar). Die Spaltenerzeugung läuft bis zur Konvergenz: ihr Wert ist LB, ihre Dualpreise sind die der Konvergenz.
+- **Master und Pricing:** Partitionierungs-Master (jeder Kunde genau einmal), Start mit den Einzelfahrten, je Runde bis zu 15 neue Spalten; Pricing als Vorwärts-Labeling mit ng-Gedächtnis (Voreinstellung k = 8; ab k = n elementar). Die Spaltengenerierung läuft bis zur Konvergenz: ihr Wert ist LB, ihre Dualpreise sind die der Konvergenz.
 - **Pfad-reduzierte Kosten einer Kante (i, j):** die kleinsten reduzierten Kosten einer zulässigen Route über die Kante, berechnet als Minimum über die verträglichen Paare aus einem Vorwärtslabel in i und einem Rückwärtslabel in j (Zeit passt, Lasten passen in die Kapazität, die Gedächtnisse haben keinen gemeinsamen Kunden).
   Bei ng-Gedächtnis k < n ist der Wert nie größer als der wahre Wert der elementaren Routen, bei k = n gleich (Tabellenzeile N).
 - **Streichregel:** Eine Kante fällt weg, wenn ihr Wert die Schwelle übersteigt. Mit der Schwelle UB − LB bleibt das ganzzahlige Optimum erhalten (Beweis im Expander „📐 Mathematische Formulierung“, Prüfung in Experiment 5 und im Orakel-Test).
-- **Drei obere Schranken** (Experiment 2): 1 der beste ganzzahlige Wert aus den Spalten der Spaltenerzeugung; 2 dazu die beste Route je Kante; 3 dazu die Aufzählung aller elementaren Routen mit reduzierten Kosten höchstens UB2 − LB, das **exakte Optimum**, wenn die Aufzählung vollständig und die Partitionierung bewiesen optimal ist.
+- **Drei obere Schranken** (Experiment 2): 1 der beste ganzzahlige Wert aus den Spalten der Spaltengenerierung; 2 dazu die beste Route je Kante; 3 dazu die Aufzählung aller elementaren Routen mit reduzierten Kosten höchstens UB2 − LB, das **exakte Optimum**, wenn die Aufzählung vollständig und die Partitionierung bewiesen optimal ist.
 
 ## Methodik
 
@@ -50,7 +50,7 @@ Alle Messungen: eigene Solomon-artige Instanzen (nicht die Originalinstanzen), P
 - **Experiment 3 (wie gut muss die obere Schranke sein?):** Kurve „Anteil der Kanten mit Wert höchstens x % von LB“ für die Live-Instanz und die vier Zellen der Reihe n = 30, die Lücken der drei Schranken als Marken, Regler „angenommene Lücke“ (0,5 bis 10 % von LB, ohne Garantie) mit Verdikt, ob das Optimum bleibt.
 - **Experiment 4 (Bänder):** die Reihe n = 30 (vier Zellen mit je 12 Instanzen) und die kleine Reihe n = 50: Aufbau (fertige und abgebrochene Läufe, bewiesene Optima), Streichanteil und Label-Verhältnis je Schwelle mit Mittel und Spanne.
 - **Experiment 5 (Gegenprobe):** die Schwelle der Live-Instanz von 100 % bis 0 % der Lücke in Zehntelschritten, zu jeder das beste ganzzahlige Ergebnis über die Routen ohne gestrichene Kante; daneben die Zählung an kleinen Instanzen.
-- **Kern:** `ksp_algorithm.py` (Vorwärts- und Rückwärts-Labeling, Verbinden, Streichen, Aufzählung; jede Regel eine Funktion, Kopie des Messkerns der Vormessung, einer vor dem Bau gerechneten, nicht veröffentlichten Messreihe, umbenannt) und `ksp_master.py` (Master mit HiGHS und exakt mit Brüchen, Spaltenerzeugung, ganzzahlige Partitionierung).
+- **Kern:** `ksp_algorithm.py` (Vorwärts- und Rückwärts-Labeling, Verbinden, Streichen, Aufzählung; jede Regel eine Funktion, Kopie des Messkerns der Vormessung, einer vor dem Bau gerechneten, nicht veröffentlichten Messreihe, umbenannt) und `ksp_master.py` (Master mit HiGHS und exakt mit Brüchen, Spaltengenerierung, ganzzahlige Partitionierung).
   `ksp_evaluation.analyse_instanz` ist die eine Rechnung für eine Instanz; die Live-Rechnung und `tools/baender_erzeugen.py` rufen dieselbe Funktion auf.
 
 ## Befunde (gemessen, keine Behauptungen)
@@ -92,9 +92,9 @@ Dieselben Annahmen, Grenzen und bekannten Probleme wie im Expander „⚠️ Ann
 **Annahmen**
 
 - Die Instanzen sind eigene, Solomon-artige Instanzen (nicht die Originalinstanzen von Solomon): Quadrat 100 × 100, Depot in der Mitte, Zeit = Entfernung = Kosten (euklidisch, also metrisch), Bedienzeit 10, Horizont 300, Kapazität 70, Nachfrage 5 bis 25, Zeitfenster der Breite 20 bis 100, zufällig verteilt oder in fünf Gruppen. Das Handbeispiel hat sechs Kunden, Manhattan-Abstände, Bedienzeit 2, Kapazität 8, Horizont 40 und ganze Zahlen.
-- Der Master ist ein Partitionierungs-Master (jeder Kunde genau einmal). Gerechnet wird mit HiGHS, im Handbeispiel exakt mit Brüchen. Das Pricing ist ein Vorwärts-Labeling mit ng-Gedächtnis (Voreinstellung k = 8; ab k = n elementar). Die Spaltenerzeugung läuft bis zur Konvergenz; ihr Wert ist die untere Schranke LB, ihre Dualpreise sind die der Konvergenz.
+- Der Master ist ein Partitionierungs-Master (jeder Kunde genau einmal). Gerechnet wird mit HiGHS, im Handbeispiel exakt mit Brüchen. Das Pricing ist ein Vorwärts-Labeling mit ng-Gedächtnis (Voreinstellung k = 8; ab k = n elementar). Die Spaltengenerierung läuft bis zur Konvergenz; ihr Wert ist die untere Schranke LB, ihre Dualpreise sind die der Konvergenz.
 - Eine Kante wird gestrichen, wenn ihre Pfad-reduzierten Kosten (die kleinsten reduzierten Kosten einer zulässigen Route über die Kante) größer sind als die Schwelle. Garantiert ist das nur, wenn die Schwelle mindestens UB − LB beträgt, mit einer echten oberen Schranke UB, also dem Wert einer gefundenen ganzzahligen Lösung. „Angenommen x % von LB“ ist keine echte Schranke.
-- Die drei oberen Schranken sind: 1 der beste ganzzahlige Wert aus den Spalten der Spaltenerzeugung, 2 dazu die beste Route je Kante, 3 dazu die Aufzählung aller elementaren Routen mit reduzierten Kosten höchstens UB2 − LB. Nur wenn die Aufzählung vollständig und die Partitionierung bewiesen optimal ist, ist Schranke 3 das exakte ganzzahlige Optimum.
+- Die drei oberen Schranken sind: 1 der beste ganzzahlige Wert aus den Spalten der Spaltengenerierung, 2 dazu die beste Route je Kante, 3 dazu die Aufzählung aller elementaren Routen mit reduzierten Kosten höchstens UB2 − LB. Nur wenn die Aufzählung vollständig und die Partitionierung bewiesen optimal ist, ist Schranke 3 das exakte ganzzahlige Optimum.
 - Gezählt werden Kanten und erzeugte Labels; Sekunden zeigt die App nicht.
 
 **Grenzen**
@@ -119,7 +119,7 @@ Dieselben Annahmen, Grenzen und bekannten Probleme wie im Expander „⚠️ Ann
 Die Suite hat 267 Tests (`pytest --collect-only -q tests`), alles unter `tests/`:
 
 - **Kern** (`test_algorithm.py`): Erweiterungsregel vorwärts und rückwärts (Last, Fenster, Warten, Grenzen inklusive, Gedächtnis), Dominanzregel je Komponente, Handbeispiel in allen Zahlen gegen Handrechnung (Rechnung in `tests/conftest.py`), Verbinden, Streichen je Schwelle, Master (HiGHS und Brüche), ganzzahlige Partitionierung auf drei Wegen,
-  Spaltenerzeugung, Instanzgenerator, Hängetest am Regler-Maximum (n = 12, gruppiert, Breite 100, k = 12; Timeout statt Zeitprüfung).
+  Spaltengenerierung, Instanzgenerator, Hängetest am Regler-Maximum (n = 12, gruppiert, Breite 100, k = 12; Timeout statt Zeitprüfung).
 - **Orakel** (`test_oracle_kantenstreichung_pricing.py`): eigene Tiefensuche über alle zulässigen Routen und eigene Rekursion für das Optimum, nichts aus dem Kern; 60 Instanzen mit n = 6 bis 8, je mit k = n und k = 3 (120 Fälle): Gültigkeit und Gleichheit der Kantenwerte, Dualzulässigkeit gegen alle Routen und gegen ein eigenes LP, Streichen mit der exakten Lücke erhält das Optimum, die Gegenprobe mit der halben Lücke ist trennscharf, bestes Endlabel gleich der kleinsten reduzierten Kosten.
 - **Eigenschaften** (`test_eigenschaften_kantenstreichung_pricing.py`): Monotonie der Schwelle, jede Schwelle ab der Lücke erhält das Optimum, Umnummerieren und Skalieren ändern die Kantenwerte nur erwartungsgemäß, ein kleineres Gedächtnis erhöht nie einen Wert, jede Regel wirkt auf mindestens einer Instanz, gleiche Zahlen in zwei Prozessen mit verschiedener Hash-Randomisierung.
 - **Randfälle** (`test_edge_cases.py`): ein Kunde, zwei Kunden mit und ohne gemeinsame Route, Last gleich Kapazität, Fenster ohne Spielraum, Horizont inklusive, Kunden am selben Ort, Dualpreise null, Lücke null, sehr große Schwelle, kleinste und größte Live-Einstellung, Obergrenzen.
@@ -141,7 +141,7 @@ Die Suite hat 267 Tests (`pytest --collect-only -q tests`), alles unter `tests/`
 | `ksp_constants.py` | Regler-Grenzen, feste Annahmen, Obergrenzen, Farben, Beispielszenarien, Vorbehalt |
 | `ksp_evaluation.py` | `analyse_instanz`, Handbeispiel, Live-Instanz, Verdikte als reine Funktionen, Zahlenformat |
 | `ksp_layout.py` | Fester Kopf (Stylesheet), Tabellen im Telefon-Fenster scrollbar |
-| `ksp_master.py` | Master (HiGHS und exakt mit Brüchen), Spaltenerzeugung, ganzzahlige Partitionierung |
+| `ksp_master.py` | Master (HiGHS und exakt mit Brüchen), Spaltengenerierung, ganzzahlige Partitionierung |
 | `ksp_presets.py` | Permalink (Begrenzen), Beispielszenarien (Schnellstart in der Seitenleiste), Zufalls-Seed-Button |
 | `ksp_scenario.py` | Instanzen (Generator, Handbeispiel) |
 | `ksp_texte.py` | Annahmen, Grenzen, Tabelle „Wo die Annahmen enden“, Mathematik |

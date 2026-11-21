@@ -143,7 +143,7 @@ def schreibe_zellen(zellen: list, ziel: Path):
 # ---------------------------------------------------------------------------------------------------------------------------------
 
 def gegenprobe_fall(n: int, breite: int, gruppiert: bool, seed: int, k: int) -> dict:
-    """Ein Fall: Spaltenerzeugung, Kantenwerte, Aufzählung ALLER zulässigen elementaren Routen, ganzzahliges Optimum z*; Streichen mit Schwelle z* − LB und mit der halben Lücke;
+    """Ein Fall: Spaltengenerierung, Kantenwerte, Aufzählung ALLER zulässigen elementaren Routen, ganzzahliges Optimum z*; Streichen mit Schwelle z* − LB und mit der halben Lücke;
     das Optimum über die Routen ohne gestrichene Kante. Rückgabe: Zahlen des Falls."""
     inst = S.make_instance(n, seed, breite, gruppiert=gruppiert)
     cg = M.spaltenerzeugung(inst, k)

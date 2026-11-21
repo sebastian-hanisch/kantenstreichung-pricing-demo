@@ -1,7 +1,7 @@
 """Orakel-Test: Pfad-reduzierte Kosten, Streichregel und Optimum gegen einen UNABHÄNGIGEN Rechenweg (DEMO-PLAYBOOK §12, ORACLE-PLAYBOOK §2 und §5).
 
 Der Rechenweg des Orakels benutzt nichts aus `ksp_algorithm` und `ksp_master`: eine eigene Tiefensuche mit Stapel (`unabhaengige_routen`, conftest.py) zählt alle zulässigen elementaren Routen,
-die reduzierten Kosten rechnet der Test selbst, das Master-LP löst `scipy.optimize.linprog` über alle Routen (Dualpreise und Wert der Konvergenz kommen aus der Spaltenerzeugung der Demo und
+die reduzierten Kosten rechnet der Test selbst, das Master-LP löst `scipy.optimize.linprog` über alle Routen (Dualpreise und Wert der Konvergenz kommen aus der Spaltengenerierung der Demo und
 werden gegen dieses LP geprüft), das ganzzahlige Optimum liefert eine eigene Rekursion über den kleinsten offenen Kunden (`unabhaengige_partition`).
 
 Geprüft wird je Instanz (n = 6 bis 8, Fensterbreite 40 und 100, zufällig und gruppiert, feste Zufalls-Seeds), mit ng-Gedächtnis k = n (elementar) und k = 3:
@@ -93,7 +93,7 @@ def test_C_duals_are_dual_feasible_against_all_routes_and_sum_to_the_master_valu
                 for j in r:
                     a[j - 1, c] = 1
             lp = linprog([f["laenge"][r] for r in routen], A_eq=a, b_eq=np.ones(n), bounds=(0, None), method="highs")
-            assert f["cg"]["schranke"] == pytest.approx(lp.fun, abs=1e-6)       # die Schranke der Spaltenerzeugung ist der Wert des LP über alle Routen
+            assert f["cg"]["schranke"] == pytest.approx(lp.fun, abs=1e-6)       # die Schranke der Spaltengenerierung ist der Wert des LP über alle Routen
         assert f["cg"]["schranke"] <= f["zstar"] + 1e-6                          # untere Schranke
 
 

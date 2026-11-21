@@ -1,7 +1,7 @@
 """Kantenstreichung im Pricing – interaktive Konzept-Demo
 Sebastian Hanisch - Operations Research und Machine Learning
 
-Welche Kanten eines Netzes können in keiner besseren ganzzahligen Lösung vorkommen, wenn die Spaltenerzeugung eine untere Schranke und Dualpreise geliefert hat und eine obere Schranke bekannt ist?
+Welche Kanten eines Netzes können in keiner besseren ganzzahligen Lösung vorkommen, wenn die Spaltengenerierung eine untere Schranke und Dualpreise geliefert hat und eine obere Schranke bekannt ist?
 Handbeispiel Schritt für Schritt, eigene Instanz live, feste Messreihen, Gegenprobe mit zu kleiner Schwelle.
 
 Lauffähig mit: streamlit run app.py
@@ -76,7 +76,7 @@ with st.container(key="kopf"):
     st.title("✂️ Kantenstreichung im Pricing: welche Kanten sind überflüssig?")
 st.markdown(
     f"""
-Die **Spaltenerzeugung** (zum Beispiel bei der Tourenplanung) endet mit einer **unteren Schranke** (dem Wert des Masters) und **Dualpreisen**, je einem Preis pro Kunde. Die **reduzierten Kosten** einer Route sind ihre Länge minus die Preise der besuchten Kunden;
+Die **Spaltengenerierung** (zum Beispiel bei der Tourenplanung) endet mit einer **unteren Schranke** (dem Wert des Masters) und **Dualpreisen**, je einem Preis pro Kunde. Die **reduzierten Kosten** einer Route sind ihre Länge minus die Preise der besuchten Kunden;
 bei der Konvergenz ist keine Route mehr negativ. Kennt man dazu irgendeine **obere Schranke** (den Wert einer gefundenen ganzzahligen Lösung), lässt sich für jede **Kante** des Netzes sagen, ob sie in einer besseren Lösung noch vorkommen kann:
 Ist die beste Route durch die Kante (ihre **Pfad-reduzierten Kosten**) schlechter als die Lücke zwischen oberer und unterer Schranke, kann man die Kante streichen, ohne das Optimum zu verlieren.
 Diese Demo fragt: **Wie viele Kanten fallen weg, wie viel weniger Labels braucht das Pricing danach, und was geschieht bei einer zu kleinen Schwelle?** Gemessen werden gestrichene Kanten und erzeugte Labels; die Wirkung ist {C.VORBEHALT}.
@@ -88,7 +88,7 @@ Weiter unten: fünf Abschnitte **🔬 Experiment**, dann **🚧 Wo die Annahmen 
 with st.expander("So funktioniert die Kantenstreichung", expanded=True):
     st.markdown(
         """
-1. **Ausgangslage:** Die Spaltenerzeugung ist fertig. Der Master liefert die untere Schranke **LB** und je Kunde einen **Dualpreis** π; ihre Summe ist LB. Jede Route hat **reduzierte Kosten** = Länge minus die Preise ihrer Kunden, und keine ist negativ.
+1. **Ausgangslage:** Die Spaltengenerierung ist fertig. Der Master liefert die untere Schranke **LB** und je Kunde einen **Dualpreis** π; ihre Summe ist LB. Jede Route hat **reduzierte Kosten** = Länge minus die Preise ihrer Kunden, und keine ist negativ.
 2. **Die Lücke:** Für jede ganzzahlige Lösung, in der jeder Kunde genau einmal vorkommt, gilt: Kosten = LB + Summe der reduzierten Kosten ihrer Routen. Kennt man eine ganzzahlige Lösung mit Kosten **UB** und will nur Lösungen mit Kosten bis UB, hat jede ihrer Routen reduzierte Kosten höchstens **UB − LB**, die **Lücke**.
 3. **Pfad-reduzierte Kosten einer Kante:** die kleinsten reduzierten Kosten einer zulässigen Route, die die Kante benutzt. Man bekommt sie, indem man **Vorwärtslabels** (Teilwege vom Depot) mit **Rückwärtslabels** (Reste bis zum Depot) verbindet; zusammen müssen Zeit, Last und besuchte Kunden passen.
 4. **Streichen:** Eine Kante fällt weg, wenn ihre Pfad-reduzierten Kosten größer sind als die Lücke. Das **ganzzahlige Optimum bleibt**, denn jede Route einer Lösung bis UB hat Kanten mit Werten höchstens ihrer reduzierten Kosten, also höchstens der Lücke.
@@ -110,7 +110,7 @@ with st.sidebar:
     h_schwelle = st.slider("Schwelle zum Streichen (Experiment 1)", *bounds("h_schwelle"), key="h_schwelle",
                            help="Kanten mit Pfad-reduzierten Kosten über dieser Schwelle werden gestrichen. Die Lücke des Handbeispiels ist 2; darunter geht das Optimum verloren.")
     st.header("🔧 Eigene Instanz")
-    st.caption("Für die Experimente 2, 3 und 5: die ganze Spaltenerzeugung und das exakte Optimum auf einer zufälligen Instanz.")
+    st.caption("Für die Experimente 2, 3 und 5: die ganze Spaltengenerierung und das exakte Optimum auf einer zufälligen Instanz.")
     l_n = st.slider("Kunden n", *bounds("l_n"), key="l_n", help="Zahl der Kunden (Quadrat 100 × 100, Depot in der Mitte). Bis 12, weil die Rechnung alle zulässigen Routen aufzählt.")
     l_typ = st.radio("Lage der Kunden", choices("l_typ"), key="l_typ", horizontal=True, help="zufällig: gleichverteilt im Quadrat; gruppiert: fünf Gruppen von Kunden.")
     l_breite = st.select_slider("Breite der Zeitfenster", options=choices("l_breite"), key="l_breite",
@@ -192,12 +192,12 @@ st.markdown("---")
 st.subheader("🔬 Experiment 2: Eine eigene Instanz – exakte Lücke, gestrichene Kanten, Labels")
 st.markdown(
     f"""
-Eine zufällige Instanz mit **{l_n} Kunden** ({l_typ}, Zufalls-Seed {l_seed}), Zeitfenster der Breite {l_breite}, ng-Gedächtnis k = {min(l_k, l_n)}{' (elementar)' if l_k >= l_n else ''}. Die Spaltenerzeugung läuft bis zur Konvergenz (Partitionierungs-Master);
+Eine zufällige Instanz mit **{l_n} Kunden** ({l_typ}, Zufalls-Seed {l_seed}), Zeitfenster der Breite {l_breite}, ng-Gedächtnis k = {min(l_k, l_n)}{' (elementar)' if l_k >= l_n else ''}. Die Spaltengenerierung läuft bis zur Konvergenz (Partitionierungs-Master);
 danach wird mit **drei oberen Schranken** gearbeitet: 1 der beste ganzzahlige Wert aus den Spalten, 2 dazu die beste Route je Kante, 3 dazu die Aufzählung aller Routen mit kleinen reduzierten Kosten: das ist das **exakte Optimum**.
 Es wird mit der Lücke des exakten Optimums gestrichen (Schwelle = z\\* − LB). Jede aufgezählte Route wird vor der Anzeige unabhängig geprüft.
 """
 )
-with st.spinner("Spaltenerzeugung, Kantenwerte und exaktes Optimum werden gerechnet (die größten Einstellungen brauchen einige Sekunden) …"):
+with st.spinner("Spaltengenerierung, Kantenwerte und exaktes Optimum werden gerechnet (die größten Einstellungen brauchen einige Sekunden) …"):
     live = _live(int(l_n), l_typ, int(l_breite), int(l_seed), int(l_k))
 z = live["zeile"]
 if live["fehler"]:
@@ -229,7 +229,7 @@ if live["fertig"]:
         ], hide_index=True, width="stretch", column_config={"Wert": st.column_config.NumberColumn(format="%.2f"), "Lücke zu LB": PROZENT2, "gestrichen": GANZ, "Labels": GANZ})
     st.caption(
         f"Aufzählung: {E.fmt_int(len(live['alle']))} zulässige elementare Routen insgesamt, {E.fmt_int(z['routen_aufgezaehlt'])} mit reduzierten Kosten höchstens UB2 − LB"
-        f"{'' if z['aufzaehlung_vollstaendig'] else ' (die Aufzählung erreichte ihre Obergrenze)'}. Die Spalten der Spaltenerzeugung erzeugten {E.fmt_int(z['labels_spaltenerzeugung'])} Labels in {z['runden']} Pricing-Aufrufen."
+        f"{'' if z['aufzaehlung_vollstaendig'] else ' (die Aufzählung erreichte ihre Obergrenze)'}. Die Spalten der Spaltengenerierung erzeugten {E.fmt_int(z['labels_spaltenerzeugung'])} Labels in {z['runden']} Pricing-Aufrufen."
     )
 kind, text = E.verdict_live(v_live)
 getattr(st, kind)(text)
@@ -274,7 +274,7 @@ st.markdown("---")
 st.subheader("🔬 Experiment 4: Messreihen mit vielen Instanzen (Bänder)")
 st.markdown(
     f"""
-Feste Messreihen, mit dem Kern dieser Demo gerechnet und danach Zahl für Zahl mit der Messung vor dem Bau verglichen ({E.fmt_int(B.vergleich_mit_vormessung()['verglichen'])} Werte, {B.vergleich_mit_vormessung()['abweichend']} Abweichungen): Spaltenerzeugung bis zur Konvergenz
+Feste Messreihen, mit dem Kern dieser Demo gerechnet und danach Zahl für Zahl mit der Messung vor dem Bau verglichen ({E.fmt_int(B.vergleich_mit_vormessung()['verglichen'])} Werte, {B.vergleich_mit_vormessung()['abweichend']} Abweichungen): Spaltengenerierung bis zur Konvergenz
 mit ng-Gedächtnis k = 8, Partitionierungs-Master, eigene Instanzen mit den Zufalls-Seeds 1400 ff. Je Schwelle stehen der Anteil gestrichener Kanten (an den Kanten mit zulässiger Route) und das Verhältnis der erzeugten Vorwärtslabels
 im gestrichenen zum vollen Graphen, jeweils Mittel und Spanne (Minimum bis Maximum) über die Instanzen. Alle Werte gelten {C.VORBEHALT}.
 """

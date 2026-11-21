@@ -1,6 +1,6 @@
 """Konstanten: Regler-Grenzen, feste Annahmen, Farben und Presets.
 
-Rechenaufwand am Regler-Maximum (DEMO-PLAYBOOK 1c): Die Live-Rechnung (Experimente 2, 3 und 5) führt die ganze Spaltenerzeugung bis zur Konvergenz aus, zählt danach ALLE zulässigen
+Rechenaufwand am Regler-Maximum (DEMO-PLAYBOOK 1c): Die Live-Rechnung (Experimente 2, 3 und 5) führt die ganze Spaltengenerierung bis zur Konvergenz aus, zählt danach ALLE zulässigen
 elementaren Routen auf (Tiefensuche) und löst Mengenpartitionierungen über sie, bei höchstens DP_MAX_N Kunden durch Aufzählung über Kundenmengen (rund 3^n Schritte, bei n = 12 etwa 0,1 s),
 darüber mit HiGHS. Die Zahl der zulässigen Routen wächst mit n und der Fensterbreite stark: bei n = 12 sind es bei Breite 100 bis rund 12 000, bei Breite 200 (gruppiert) rund 60 000 (gemessen
 vor dem Bau); die Live-Rechnung dauert dort mehrere Sekunden (Labeling mit k = 12 und Aufzählung). Deshalb ist die Fensterbreite der Live-Rechnung auf höchstens 100 und n auf LIVE_N_MAX = 12
@@ -20,7 +20,7 @@ NEG_RC = -1e-7            # eine Route zählt als Spalte, wenn ihre reduzierten 
 TOL_SCHWELLE = 1e-6       # eine Kante wird nur gestrichen, wenn ihr Wert die Schwelle um mehr als diese Toleranz übersteigt
 RAUSCH = 1e-9             # Mengen im Master unter dieser Grenze zählen als null
 MAX_NEUE_SPALTEN = 15     # höchstens so viele neue Spalten je Runde (die besten nach reduzierten Kosten)
-MAX_RUNDEN = 400          # Sicherung der Spaltenerzeugung
+MAX_RUNDEN = 400          # Sicherung der Spaltengenerierung
 DP_MAX_N = 14             # bis zu dieser Kundenzahl löst die Demo die ganzzahlige Partitionierung durch Aufzählung über Kundenmengen (rund 3^n Schritte), darüber mit HiGHS
 MILP_ZEIT = 60.0          # Zeitgrenze (Sekunden) je Mengenpartitionierung; bei Ablauf gilt „nicht bewiesen“
 

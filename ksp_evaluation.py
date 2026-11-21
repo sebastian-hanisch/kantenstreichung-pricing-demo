@@ -87,9 +87,9 @@ def gitter_zaehlung(P, lb: float) -> dict:
 # ---------------------------------------------------------------------------------------------------------------------------------
 
 def analyse_instanz(inst, k: int, max_routen: int = 300_000, milp_zeit: float = C.MILP_ZEIT, max_labels=None):
-    """Spaltenerzeugung bis zur Konvergenz, obere Schranken in drei Stufen, Kantenwerte, Streichen bei sieben Schwellen und die Wirkung auf die Labels.
+    """Spaltengenerierung bis zur Konvergenz, obere Schranken in drei Stufen, Kantenwerte, Streichen bei sieben Schwellen und die Wirkung auf die Labels.
 
-    Obere Schranken (alle mit ganzzahliger Partitionierung über elementare Routen): UB1 nur die Spalten der Spaltenerzeugung; UB2 plus die beste Route je Kante;
+    Obere Schranken (alle mit ganzzahliger Partitionierung über elementare Routen): UB1 nur die Spalten der Spaltengenerierung; UB2 plus die beste Route je Kante;
     UB3 plus die Aufzählung ALLER zulässigen elementaren Routen mit reduzierten Kosten höchstens UB2 − LB. Ist die Aufzählung vollständig und die Partitionierung bewiesen optimal,
     ist UB3 das exakte ganzzahlige Optimum (`ub3_exakt`); sonst gilt UB3 = UB2 und „nicht exakt“.
     Rückgabe (zeile, intern): `zeile` ist ein Wörterbuch mit Zahlen und Wahrheitswerten (JSON-fähig), `intern` hält Matrizen und Labels für die Anzeige.
@@ -98,7 +98,7 @@ def analyse_instanz(inst, k: int, max_routen: int = 300_000, milp_zeit: float = 
     cg = M.spaltenerzeugung(inst, k, max_labels=max_labels)
     zeile = {"n": n, "k": k, "breite": inst.breite, "fertig": not cg["abgebrochen"]}
     if cg["abgebrochen"]:
-        zeile["grund"] = "Spaltenerzeugung an der Obergrenze der Labels abgebrochen"
+        zeile["grund"] = "Spaltengenerierung an der Obergrenze der Labels abgebrochen"
         return zeile, None
     lb, dual = cg["schranke"], cg["dual"]
     zeile.update(lb=lb, runden=cg["runden"], spalten=len(cg["spalten"]), labels_spaltenerzeugung=cg["labels"], dual_summe_abweichung=abs(sum(dual) - lb))
