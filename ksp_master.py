@@ -200,7 +200,7 @@ def partition_ganzzahlig(inst, routen, zeit: float = MILP_ZEIT):
         return None, [], False
     kosten = np.array([A.weg_laenge(inst, r) for r in cols])
     with _ohne_c_ausgabe():
-        res = milp(c=kosten, constraints=LinearConstraint(_matrix(n, cols), np.ones(n), np.ones(n)), integrality=np.ones(len(cols)), bounds=Bounds(0, 1), options={"time_limit": zeit})
+        res = milp(c=kosten, constraints=LinearConstraint(_matrix(n, cols), np.ones(n), np.ones(n)), integrality=np.ones(len(cols)), bounds=Bounds(0, 1), options={"mip_rel_gap": 0.0, "time_limit": zeit})
     if res.x is None:
         return None, [], False
     gewaehlt = [cols[c] for c in range(len(cols)) if res.x[c] > 0.5]
@@ -216,7 +216,7 @@ def partition_milp(inst, routen, zeit: float = MILP_ZEIT):
         return None, [], False
     kosten = np.array([A.weg_laenge(inst, r) for r in cols])
     with _ohne_c_ausgabe():
-        res = milp(c=kosten, constraints=LinearConstraint(_matrix(n, cols), np.ones(n), np.ones(n)), integrality=np.ones(len(cols)), bounds=Bounds(0, 1), options={"time_limit": zeit})
+        res = milp(c=kosten, constraints=LinearConstraint(_matrix(n, cols), np.ones(n), np.ones(n)), integrality=np.ones(len(cols)), bounds=Bounds(0, 1), options={"mip_rel_gap": 0.0, "time_limit": zeit})
     if res.x is None:
         return None, [], False
     return float(res.fun), [cols[c] for c in range(len(cols)) if res.x[c] > 0.5], bool(res.status == 0)
